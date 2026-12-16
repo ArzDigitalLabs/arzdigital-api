@@ -1,0 +1,1564 @@
+[
+  {
+    "id": "getAltcoinSeason",
+    "path": "/v1/global/altcoin-season",
+    "summary": "Get the latest altcoin season index",
+    "cost": "Cost: 1 credit per call. An empty result is free."
+  },
+  {
+    "id": "getAsset",
+    "path": "/v1/assets/{slug}",
+    "summary": "Get one asset",
+    "description": "The slugs `advance`, `mapped`, `mapped-lite`, `top-50`, `top-100`,\n`top-200` and `top-500` are reserved and return 1009.",
+    "cost": "Cost: 1 credit per call. An empty result is free.",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Asset slug, such as `bitcoin`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "id": "getAssetAthAtl",
+    "path": "/v1/assets/{slug}/ath-atl",
+    "summary": "Get an asset's highs and lows",
+    "description": "The high and low per range, in USD and Toman. The `all` entry holds the all-time high and low.",
+    "cost": "Cost: 1 credit per call. An empty result is free.",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Asset slug, such as `bitcoin`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      }
+    ]
+  },
+  {
+    "id": "getAssetChart",
+    "path": "/v1/assets/{slug}/chart",
+    "summary": "Get an asset's price chart",
+    "description": "Send either `range`, or all of `from`, `to` and `interval`. They cannot be\ncombined. With `from`, `to` and `interval` the window can hold at most\n1000 points. With `range` the resolution is chosen for you, and an asset\nwith a short history returns fewer points than the range suggests.\nIntervals of `1d` and above align `from` to the start of the UTC day.",
+    "cost": "Cost: 1 credit per 100 points returned, rounded up, at least 1. An empty result is free. When the service picks the resolution, a call returns at most 500 points (5 credits).",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Asset slug, such as `bitcoin`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "range",
+        "in": "query",
+        "description": "Window ending now. Cannot be combined with `from`, `to` or `interval`.",
+        "type": "string",
+        "enum": [
+          "1d",
+          "7d",
+          "1m",
+          "3m",
+          "6m",
+          "1y",
+          "all"
+        ]
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "description": "Window start, in Unix seconds. Requires `to` and `interval`.",
+        "type": "integer"
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "description": "Window end, in Unix seconds. Requires `from` and `interval`.",
+        "type": "integer"
+      },
+      {
+        "name": "interval",
+        "in": "query",
+        "description": "Point spacing. Requires `from` and `to`.",
+        "type": "string",
+        "enum": [
+          "5m",
+          "30m",
+          "2h",
+          "6h",
+          "12h",
+          "1d",
+          "2d",
+          "3d",
+          "7d",
+          "30d",
+          "60d"
+        ]
+      }
+    ],
+    "exactly_one_of": [
+      [
+        "range"
+      ],
+      [
+        "from",
+        "to",
+        "interval"
+      ]
+    ],
+    "max_window_points": 1000,
+    "history_depth": true
+  },
+  {
+    "id": "getAssetMetrics",
+    "path": "/v1/assets/{slug}/metrics",
+    "summary": "Get an asset's metric history",
+    "description": "Send `type`, plus either `range` or all of `from`, `to` and `interval`.\nWith `from`, `to` and `interval` the window can hold at most 1000 points.",
+    "cost": "Cost: 1 credit per 100 points returned, rounded up, at least 1. An empty result is free. When the service picks the resolution, a call returns at most 500 points (5 credits).",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Asset slug, such as `bitcoin`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "description": "The metric. `volume_market_cap_ratio` is returned as a percentage.",
+        "required": true,
+        "type": "string",
+        "enum": [
+          "circulating_supply",
+          "dominance",
+          "volume",
+          "market_cap",
+          "volume_market_cap_ratio"
+        ]
+      },
+      {
+        "name": "range",
+        "in": "query",
+        "description": "Window ending now. Cannot be combined with `from`, `to` or `interval`.",
+        "type": "string",
+        "enum": [
+          "1d",
+          "7d",
+          "1m",
+          "3m",
+          "6m",
+          "1y",
+          "all"
+        ]
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "description": "Window start, in Unix seconds. Requires `to` and `interval`.",
+        "type": "integer"
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "description": "Window end, in Unix seconds. Requires `from` and `interval`.",
+        "type": "integer"
+      },
+      {
+        "name": "interval",
+        "in": "query",
+        "description": "Point spacing. Requires `from` and `to`.",
+        "type": "string",
+        "enum": [
+          "5m",
+          "30m",
+          "2h",
+          "6h",
+          "12h",
+          "1d",
+          "2d",
+          "3d",
+          "7d",
+          "30d",
+          "60d"
+        ]
+      }
+    ],
+    "exactly_one_of": [
+      [
+        "range"
+      ],
+      [
+        "from",
+        "to",
+        "interval"
+      ]
+    ],
+    "max_window_points": 1000,
+    "history_depth": true
+  },
+  {
+    "id": "getAssetPriceChanges",
+    "path": "/v1/assets/{slug}/price-changes",
+    "summary": "Get an asset's price changes",
+    "description": "USD and Toman changes over each window, computed from stored history.",
+    "cost": "Cost: 1 credit per call. An empty result is free.",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Asset slug, such as `bitcoin`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      }
+    ]
+  },
+  {
+    "id": "getExchange",
+    "path": "/v1/exchanges/{slug}",
+    "summary": "Get one exchange",
+    "cost": "Cost: 1 credit per call. An empty result is free.",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Exchange slug, such as `wallex`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "id": "getFearAndGreed",
+    "path": "/v1/global/fear-and-greed",
+    "summary": "Get the latest fear and greed index",
+    "cost": "Cost: 1 credit per call. An empty result is free."
+  },
+  {
+    "id": "getFearAndGreedChart",
+    "path": "/v1/global/fear-and-greed/chart",
+    "summary": "Get the fear and greed history",
+    "cost": "Cost: 1 credit per 100 points returned, rounded up, at least 1. An empty result is free. When the service picks the resolution, a call returns at most 500 points (5 credits).",
+    "params": [
+      {
+        "name": "range",
+        "in": "query",
+        "description": "Window ending now.",
+        "required": true,
+        "type": "string",
+        "enum": [
+          "1d",
+          "7d",
+          "1m",
+          "3m",
+          "6m",
+          "1y",
+          "all"
+        ]
+      }
+    ],
+    "history_depth": true
+  },
+  {
+    "id": "getGlobalLatest",
+    "path": "/v1/global/latest",
+    "summary": "Get the latest global market numbers",
+    "cost": "Cost: 1 credit per call. An empty result is free."
+  },
+  {
+    "id": "getGlobalMarketCap",
+    "path": "/v1/global/market-cap",
+    "summary": "Get the total crypto market cap",
+    "cost": "Cost: 1 credit per call. An empty result is free."
+  },
+  {
+    "id": "getGlobalMarketCapChart",
+    "path": "/v1/global/market-cap/chart",
+    "summary": "Get the total market cap chart",
+    "cost": "Cost: 1 credit per 100 points returned, rounded up, at least 1. An empty result is free. When the service picks the resolution, a call returns at most 500 points (5 credits).",
+    "params": [
+      {
+        "name": "range",
+        "in": "query",
+        "description": "Window ending now.",
+        "required": true,
+        "type": "string",
+        "enum": [
+          "1d",
+          "7d",
+          "1m",
+          "3m",
+          "6m",
+          "1y",
+          "all"
+        ]
+      }
+    ],
+    "history_depth": true
+  },
+  {
+    "id": "getGoldPlatform",
+    "path": "/v1/gold-platforms/{slug}",
+    "summary": "Get one gold platform",
+    "cost": "Cost: 1 credit per call. An empty result is free.",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Gold platform slug, such as `igolden`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "id": "getGoldPlatformAssets",
+    "path": "/v1/gold-platforms/{slug}/assets",
+    "summary": "List the assets a gold platform offers",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. When the service picks the resolution, a call returns at most 100 rows (1 credit).",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Gold platform slug, such as `igolden`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "id": "getKeyInfo",
+    "path": "/v1/key/info",
+    "summary": "Get the calling key's plan, balance and limits",
+    "description": "Free. It still works at zero balance and after a plan expires, so you can\nalways find out why calls are being refused. It counts toward the per-minute\nrate limit.",
+    "cost": "Cost: free (0 credits)."
+  },
+  {
+    "id": "getLatestPrices",
+    "path": "/v1/prices",
+    "summary": "Get the latest prices of several assets",
+    "description": "The latest USD and Toman price and 24-hour change of up to 100 assets in\none call, keyed by slug. Prices come from the market data feed, which\nupdates each asset every few minutes; `updated_at` says when this one did.\nA slug that does not exist is left out of `data`; the call costs 1 credit\neven when none of them exist.",
+    "cost": "Cost: 1 credit per call. An empty result is free.",
+    "params": [
+      {
+        "name": "slugs",
+        "in": "query",
+        "description": "Asset slugs separated by commas, at most 100. A slug sent twice counts once.",
+        "required": true,
+        "type": "array",
+        "list": {
+          "min_items": 1,
+          "max_items": 100,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        }
+      },
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "id": "getWallet",
+    "path": "/v1/wallets/{slug}",
+    "summary": "Get one wallet",
+    "cost": "Cost: 1 credit per call. An empty result is free.",
+    "params": [
+      {
+        "name": "slug",
+        "in": "path",
+        "description": "Wallet slug, such as `metamask`.",
+        "required": true,
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "id": "listAssets",
+    "path": "/v1/assets",
+    "summary": "List assets",
+    "description": "Filter, sort and search assets. `search` matches symbol, name and slug in English and Persian.",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "description": "Defaults to `relevance` when `search` is set, otherwise `id_asc`.",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "name_asc",
+          "name_desc",
+          "rank_asc",
+          "rank_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc",
+          "deprecated_at_asc",
+          "deprecated_at_desc",
+          "relevance",
+          "price_asc",
+          "price_desc",
+          "price_change_1h_asc",
+          "price_change_1h_desc",
+          "price_change_24h_asc",
+          "price_change_24h_desc",
+          "price_change_7d_asc",
+          "price_change_7d_desc",
+          "price_change_30d_asc",
+          "price_change_30d_desc",
+          "price_change_3m_asc",
+          "price_change_3m_desc",
+          "price_change_1y_asc",
+          "price_change_1y_desc",
+          "price_change_ytd_asc",
+          "price_change_ytd_desc",
+          "price_change_all_asc",
+          "price_change_all_desc",
+          "market_cap_asc",
+          "market_cap_desc",
+          "market_cap_change_24h_asc",
+          "market_cap_change_24h_desc",
+          "volume_asc",
+          "volume_desc",
+          "volume_change_24h_asc",
+          "volume_change_24h_desc",
+          "dominance_asc",
+          "dominance_desc"
+        ]
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "slug",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "description": "Asset type, or `all`.",
+        "type": "string",
+        "enum": [
+          "coin",
+          "fiat",
+          "index",
+          "commodity",
+          "all"
+        ],
+        "default": "coin"
+      },
+      {
+        "name": "verified",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "deprecated",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "tag",
+        "in": "query",
+        "description": "Tag slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "exchange",
+        "in": "query",
+        "description": "Exchange slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "network",
+        "in": "query",
+        "description": "Network slug.",
+        "type": "string",
+        "min_length": 1
+      }
+    ]
+  },
+  {
+    "id": "listExchanges",
+    "path": "/v1/exchanges",
+    "summary": "List exchanges",
+    "description": "Use `country=IR` for Iranian exchanges and `country=global` for everything else.",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "rank_asc",
+          "rank_desc",
+          "trust_score_asc",
+          "trust_score_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc",
+          "deprecated_at_asc",
+          "deprecated_at_desc"
+        ],
+        "default": "trust_score_desc"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "description": "Prefix match on slug and name.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "slug",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "country",
+        "in": "query",
+        "description": "Country code such as `IR`, or `global` for every exchange outside Iran.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "service_to_ir",
+        "in": "query",
+        "description": "Whether the exchange serves customers in Iran.",
+        "type": "boolean"
+      },
+      {
+        "name": "deprecated",
+        "in": "query",
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "id": "listGoldPlatforms",
+    "path": "/v1/gold-platforms",
+    "summary": "List gold platforms",
+    "description": "Each row carries the same detail as `GET /v1/gold-platforms/{slug}`.",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "name_asc",
+          "name_desc",
+          "rank_asc",
+          "rank_desc",
+          "trust_score_asc",
+          "trust_score_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "default": "id_asc"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "description": "Prefix match on slug and name.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "slug",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "active",
+          "inactive",
+          "temporarily_unavailable",
+          "unknown"
+        ]
+      },
+      {
+        "name": "country",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "city",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "asset_slug",
+        "in": "query",
+        "description": "Only platforms that offer this asset.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "deprecated",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "license_status",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "verified",
+          "provider_claim",
+          "unverified"
+        ]
+      },
+      {
+        "name": "capability",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "online_buy",
+          "online_sell",
+          "gold_wallet",
+          "internal_transfer",
+          "physical_redemption",
+          "physical_delivery",
+          "custom_price_order",
+          "installment_purchase"
+        ]
+      },
+      {
+        "name": "custody_model",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "bank_vault",
+          "private_vault",
+          "provider_inventory",
+          "third_party_custodian",
+          "unknown"
+        ]
+      },
+      {
+        "name": "physical_redemption_status",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "active",
+          "inactive",
+          "temporarily_unavailable",
+          "unknown"
+        ]
+      },
+      {
+        "name": "requires_kyc",
+        "in": "query",
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "id": "listNetworks",
+    "path": "/v1/networks",
+    "summary": "List networks",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "name_asc",
+          "name_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "default": "id_asc"
+      },
+      {
+        "name": "slug",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      }
+    ]
+  },
+  {
+    "id": "listPairs",
+    "path": "/v1/pairs",
+    "summary": "List trading pairs",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ]
+      },
+      {
+        "name": "contract_type",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "spot",
+          "otc",
+          "futures",
+          "perpetual",
+          "options",
+          "index",
+          "dex"
+        ]
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "exchange",
+        "in": "query",
+        "description": "Exchange slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "exchange_country",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "base",
+        "in": "query",
+        "description": "Base asset slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "quote",
+        "in": "query",
+        "description": "Quote asset slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "base_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "quote_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "base_exchange_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "quote_exchange_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "financial_provider",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "provider_kind",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "currency_exchange",
+          "gold_platform"
+        ]
+      },
+      {
+        "name": "deprecated",
+        "in": "query",
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "id": "listTagTypes",
+    "path": "/v1/tag-types",
+    "summary": "List tag types",
+    "description": "Tag types group tags, such as consensus mechanisms or investor portfolios. Each type lists its tags.",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "default": "id_asc"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "slug",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "fa_name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      }
+    ]
+  },
+  {
+    "id": "listTags",
+    "path": "/v1/tags",
+    "summary": "List asset tags",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "relevance",
+          "id_asc",
+          "id_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "default": "id_asc"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "slug",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "description": "Tag type slug.",
+        "type": "string",
+        "min_length": 1
+      }
+    ]
+  },
+  {
+    "id": "listTagsWithMetrics",
+    "path": "/v1/tags/metrics",
+    "summary": "List tags with market metrics",
+    "description": "Market cap, volume, dominance and price movement of the assets in each tag.",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "updated_at_asc",
+          "updated_at_desc",
+          "linked_asset_asc",
+          "linked_asset_desc",
+          "market_cap_asc",
+          "market_cap_desc",
+          "total_dominance_asc",
+          "total_dominance_desc"
+        ],
+        "default": "linked_asset_desc"
+      }
+    ]
+  },
+  {
+    "id": "listTopAssets",
+    "path": "/v1/rankings/top",
+    "summary": "List the top N assets by rank",
+    "description": "Takes the `n` highest-ranked assets, then filters, sorts and pages within\nthem.",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "in": "query",
+        "description": "Size of the ranked set.",
+        "type": "integer",
+        "enum": [
+          "50",
+          "100",
+          "200",
+          "500"
+        ],
+        "default": "100"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size, at most `n`. Defaults to 50 when `n` is 50, otherwise 100.",
+        "type": "integer",
+        "min": 1,
+        "max": 500
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "name_asc",
+          "name_desc",
+          "rank_asc",
+          "rank_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc",
+          "deprecated_at_asc",
+          "deprecated_at_desc",
+          "relevance",
+          "price_asc",
+          "price_desc",
+          "price_change_1h_asc",
+          "price_change_1h_desc",
+          "price_change_24h_asc",
+          "price_change_24h_desc",
+          "price_change_7d_asc",
+          "price_change_7d_desc",
+          "price_change_30d_asc",
+          "price_change_30d_desc",
+          "price_change_3m_asc",
+          "price_change_3m_desc",
+          "price_change_1y_asc",
+          "price_change_1y_desc",
+          "price_change_ytd_asc",
+          "price_change_ytd_desc",
+          "price_change_all_asc",
+          "price_change_all_desc",
+          "market_cap_asc",
+          "market_cap_desc",
+          "market_cap_change_24h_asc",
+          "market_cap_change_24h_desc",
+          "volume_asc",
+          "volume_desc",
+          "volume_change_24h_asc",
+          "volume_change_24h_desc",
+          "dominance_asc",
+          "dominance_desc"
+        ],
+        "default": "rank_asc"
+      },
+      {
+        "name": "slug",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "description": "Asset type, or `all`.",
+        "type": "string",
+        "enum": [
+          "coin",
+          "fiat",
+          "index",
+          "commodity",
+          "all"
+        ],
+        "default": "coin"
+      },
+      {
+        "name": "verified",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "deprecated",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "tag",
+        "in": "query",
+        "description": "Tag slug.",
+        "type": "string",
+        "min_length": 1
+      }
+    ]
+  },
+  {
+    "id": "listTopPairs",
+    "path": "/v1/pairs/top",
+    "summary": "List the top pair of each exchange",
+    "description": "For the base or quote you name, the most traded pair on each exchange.\nSend at least one of `base`,\n`quote`, `base_symbol` or `quote_symbol`; without one the call returns\n1001. With `provider_kind=gold_platform` it returns one pair per gold\nplatform, highest trust score first, and names the platform in\n`source.exchange`.",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "contract_type",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "spot",
+          "otc",
+          "futures",
+          "perpetual",
+          "options",
+          "index",
+          "dex"
+        ]
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "exchange",
+        "in": "query",
+        "description": "Exchange slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "exchange_country",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "base",
+        "in": "query",
+        "description": "Base asset slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "quote",
+        "in": "query",
+        "description": "Quote asset slug.",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "base_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "quote_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "base_exchange_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "quote_exchange_symbol",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "financial_provider",
+        "in": "query",
+        "type": "string",
+        "min_length": 1
+      },
+      {
+        "name": "provider_kind",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "currency_exchange",
+          "gold_platform"
+        ]
+      },
+      {
+        "name": "deprecated",
+        "in": "query",
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "id": "listWallets",
+    "path": "/v1/wallets",
+    "summary": "List wallets",
+    "cost": "Cost: 1 credit per 100 rows returned, rounded up, at least 1. An empty result is free. The `limit` parameter bounds the rows, and so the cost, of one call.",
+    "params": [
+      {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "Language for translated names and descriptions, such as `fa-IR`. Unsupported values fall back to `en-US`.",
+        "type": "string"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "description": "Page size.",
+        "type": "integer",
+        "min": 1,
+        "max": 1000,
+        "default": "100"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "description": "Rows to skip.",
+        "type": "integer",
+        "min": 0,
+        "default": "0"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "type": "string",
+        "enum": [
+          "id_asc",
+          "id_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc",
+          "rank_asc",
+          "rank_desc",
+          "relevance"
+        ],
+        "default": "rank_desc"
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "type": "string"
+      },
+      {
+        "name": "category",
+        "in": "query",
+        "type": "string"
+      },
+      {
+        "name": "verified",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "deprecated",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "platform_desktop",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "platform_mobile",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "platform_web",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "platform_hardware",
+        "in": "query",
+        "type": "boolean"
+      },
+      {
+        "name": "network_slug",
+        "in": "query",
+        "type": "string"
+      },
+      {
+        "name": "asset_slug",
+        "in": "query",
+        "type": "string"
+      }
+    ]
+  }
+]
